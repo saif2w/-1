@@ -1,7 +1,8 @@
-/* --- إعدادات عامة --- */
+/* --- إعدادات عامة (التصميم الأسود) --- */
 body {
     font-family: 'Cairo', sans-serif;
-    background-color: #f4f7f6;
+    background-color: #121212; /* لون الخلفية أسود داكن */
+    color: #e0e0e0; /* لون النص أبيض فاتح */
     display: flex;
     justify-content: center;
     align-items: center;
@@ -11,17 +12,18 @@ body {
 }
 
 .container {
-    background-color: #fff;
+    background-color: #1e1e1e; /* لون الصندوق أغمق قليلاً */
     padding: 30px;
     border-radius: 8px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    border: 1px solid #333; /* حدود خفيفة */
     width: 100%;
     max-width: 400px;
     text-align: center;
 }
 
 h1 {
-    color: #333;
+    color: #ffffff; /* لون العنوان أبيض */
     margin-bottom: 20px;
 }
 
@@ -34,7 +36,7 @@ h1 {
 label {
     display: block;
     margin-bottom: 5px;
-    color: #555;
+    color: #bbbbbb; /* لون العناوين الفرعية رمادي فاتح */
 }
 
 input[type="text"],
@@ -42,9 +44,11 @@ input[type="password"],
 textarea {
     width: 100%;
     padding: 10px;
-    border: 1px solid #ccc;
+    border: 1px solid #444; /* حدود أغمق */
     border-radius: 4px;
-    box-sizing: border-box; /* Ensures padding doesn't affect width */
+    background-color: #252525; /* خلفية حقول الإدخال */
+    color: #e0e0e0; /* لون النص داخل الحقول */
+    box-sizing: border-box; 
 }
 
 textarea {
@@ -57,7 +61,7 @@ textarea {
     padding: 12px;
     border: none;
     border-radius: 4px;
-    background-color: #007bff;
+    background-color: #007bff; /* يمكنك تغيير لون الزر الأساسي */
     color: white;
     font-size: 16px;
     cursor: pointer;
@@ -74,21 +78,26 @@ textarea {
 }
 
 #error-message {
-    color: #d32f2f;
+    color: #ff4d4d; /* لون خطأ أكثر وضوحًا */
 }
 
 #success-message {
-    color: #28a745;
+    color: #4caf50; /* لون نجاح أكثر وضوحًا */
 }
 
 /* --- تنسيق صفحة العرض --- */
 .code-display-box {
-    background-color: #e9ecef;
-    border: 1px dashed #ccc;
+    background-color: #2a2a2a; /* خلفية صندوق عرض الكود */
+    border: 1px dashed #555;
     border-radius: 5px;
     padding: 20px;
     text-align: right;
-    white-space: pre-wrap; /* Preserves whitespace and wraps text */
-    word-wrap: break-word; /* Breaks long words */
+    white-space: pre-wrap; 
+    word-wrap: break-word; 
     min-height: 100px;
+    color: #f1f1f1; /* لون النص داخل الصندوق */
+}
+
+a {
+    color: #007bff; /* لون الرابط */
 }
