@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عرض الكود</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>كود اليوم</h1>
+        <div id="codeDisplay" class="code-display-box">
+            جاري تحميل الكود...
+        </div>
+        <a href="login.html" style="display: block; margin-top: 20px; font-size: 14px;">صفحة المسؤول</a>
+    </div>
+
+    <script>
+        window.addEventListener('load', function() {
+            const codeDisplay = document.getElementById('codeDisplay');
+            const savedCode = localStorage.getItem('userCode');
+
+            if (savedCode) {
+                // عرض الكود المحفوظ
+                codeDisplay.textContent = savedCode;
+            } else {
+                // رسالة في حالة عدم وجود كود محفوظ
+                codeDisplay.textContent = 'لم يقم المسؤول بوضع أي كود بعد.';
+            }
+        });
+    </script>
+</body>
+</html>

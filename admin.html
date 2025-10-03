@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم المسؤول</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>لوحة التحكم</h1>
+        <p>ضع الكود أو الرسالة التي تريد أن يراها الزوار هنا.</p>
+        <div class="form-group">
+            <textarea id="codeInput" placeholder="اكتب الكود هنا..."></textarea>
+        </div>
+        <button id="saveButton" class="btn">حفظ الكود</button>
+        <p id="success-message" style="display: none;">تم حفظ الكود بنجاح!</p>
+    </div>
+
+    <script>
+        const codeInput = document.getElementById('codeInput');
+        const saveButton = document.getElementById('saveButton');
+        const successMessage = document.getElementById('success-message');
+
+        // عند تحميل الصفحة، املأ الحقل بالكود المحفوظ إن وجد
+        const savedCode = localStorage.getItem('userCode');
+        if (savedCode) {
+            codeInput.value = savedCode;
+        }
+
+        // عند الضغط على زر الحفظ
+        saveButton.addEventListener('click', function() {
+            // احفظ الكود الجديد في localStorage
+            localStorage.setItem('userCode', codeInput.value);
+            
+            // أظهر رسالة النجاح لمدة ثانيتين
+            successMessage.style.display = 'block';
+            setTimeout(function() {
+                successMessage.style.display = 'none';
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

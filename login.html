@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل دخول المسؤول</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>تسجيل دخول المسؤول</h1>
+        <form id="login-form">
+            <div class="form-group">
+                <label for="username">اسم المستخدم</label>
+                <input type="text" id="username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">كلمة المرور</label>
+                <input type="password" id="password" required>
+            </div>
+            <button type="submit" class="btn">دخول</button>
+            <p id="error-message" style="display: none;">اسم المستخدم أو كلمة المرور غير صحيحة.</p>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('login-form').addEventListener('submit', function(event) {
+            event.preventDefault(); // منع إرسال النموذج
+
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorMessage = document.getElementById('error-message');
+
+            // بيانات الدخول الثابتة (لأغراض العرض فقط)
+            if (username === 'admin' && password === '12345') {
+                // في حالة النجاح، انتقل إلى لوحة التحكم
+                window.location.href = 'admin.html';
+            } else {
+                // في حالة الفشل، أظهر رسالة الخطأ
+                errorMessage.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
